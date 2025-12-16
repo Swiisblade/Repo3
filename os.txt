@@ -1,0 +1,194 @@
+1. Smallest of Three Numbers:
+echo "Enter three numbers:"
+read a b c
+if [ $a -le $b ] && [ $a -le $c ]; then
+ echo "Smallest number is $a"
+elif [ $b -le $a ] && [ $b -le $c ]; then
+ echo "Smallest number is $b"
+else
+ echo "Smallest number is $c"
+fi
+Output:
+Enter three numbers:
+5 2 8
+Smallest number is 2
+
+2. Calculator Based on User Choice:
+echo "Enter two numbers:"
+read a b
+echo "Choose operation: 1-Add 2-Subtract 3-Multiply 4-Divide"
+read choice
+case $choice in
+ 1) echo "Result: $((a + b))" ;;
+ 2) echo "Result: $((a - b))" ;;
+ 3) echo "Result: $((a * b))" ;;
+ 4) echo "Result: $((a / b))" ;;
+ *) echo "Invalid choice" ;;
+esac
+Output:
+Enter two numbers:
+10 5
+Choose operation: 1-Add 2-Subtract 3-Multiply 4-Divide
+2
+Result: 5
+
+3. Prime Number Check:
+echo "Enter a number:"
+read n
+for ((i=2; i*i<=n; i++)); do
+ if [ $((n % i)) -eq 0 ]; then
+ echo "$n is not a prime number"
+ exit
+ fi
+done
+echo "$n is a prime number"
+Output:
+Enter a number:
+7
+7 is a prime number
+
+4. Find Position of Substring:
+echo "Enter a string:"
+read str
+echo "Enter a substring:"
+read substr
+pos=$(echo "$str" | grep -b -o "$substr" | head -1 | cut -d: -f1)
+if [ -z "$pos" ]; then
+ echo "Substring not found"
+else
+ echo "Substring found at position $((pos + 1))"
+fi
+Output:
+Enter a string:
+hello world
+Enter a substring:
+world
+Substring found at position 7
+
+
+5. Reverse a Number:
+echo "Enter a number:"
+read num
+rev=0
+while [ $num -ne 0 ]; do
+ rev=$((rev * 10 + num % 10))
+ num=$((num / 10))
+done
+echo "Reversed number is $rev"
+Output:
+Enter a number:
+1234
+Reversed number is 4321
+
+6. Palindrome Number Check:
+echo "Enter a number:"
+read num
+rev=0
+temp=$num
+while [ $temp -ne 0 ]; do
+ rev=$((rev * 10 + temp % 10))
+ temp=$((temp / 10))
+done
+if [ $num -eq $rev ]; then
+ echo "$num is a palindrome"
+else
+ echo "$num is not a palindrome"
+fi
+Output:
+Enter a number:
+121
+121 is a palindrome
+
+7. Greeting Based on Time:
+hour=$(date +%H)
+if [ $hour -lt 12 ]; then
+ echo "Good Morning"
+elif [ $hour -lt 17 ]; then
+ echo "Good Afternoon"
+else
+ echo "Good Evening"
+fi
+Output:
+Good Afternoon
+
+8. Greatest of Three Numbers:
+echo "Enter three numbers:"
+read a b c
+if [ $a -ge $b ] && [ $a -ge $c ]; then
+ echo "Greatest number is $a"
+elif [ $b -ge $a ] && [ $b -ge $c ]; then
+ echo "Greatest number is $b"
+else
+ echo "Greatest number is $c"
+fi
+Output:
+Enter three numbers:
+5 9 3
+Greatest number is 9
+
+9. GCD of Two Numbers:
+echo "Enter two numbers:"
+read a b
+while [ $b -ne 0 ]; do
+ temp=$b
+ b=$((a % b))
+ a=$temp
+done
+echo "GCD is $a"
+Output:
+Enter two numbers:
+48 18
+GCD is 6
+
+10. String Handling:
+echo "Enter two strings:"
+read str1 str2
+if [ -z "$str1" ]; then
+ echo "First string is empty"
+else
+ echo "First string is not empty"
+fi
+if [ "$str1" = "$str2" ]; then
+ echo "Strings are equal"
+else
+ echo "Strings are not equal"
+fi
+Output:
+Enter two strings:
+hello
+hello
+First string is not empty
+Strings are equal
+
+11. Sum of Digits:
+echo "Enter a number:"
+read num
+sum=0
+while [ $num -ne 0 ]; do
+ sum=$((sum + num % 10))
+ num=$((num / 10))
+done
+echo "Sum of digits is $sum"
+Output:
+Enter a number:
+1234
+Sum of digits is 10
+
+12. Odd and Even Numbers with Continue:
+echo "Enter a number:"
+read n
+for ((i=1; i<=n; i++)); do
+ if [ $((i % 2)) -eq 0 ]; then
+ echo "$i is even"
+ continue
+ fi
+ echo "$i is odd"
+done
+Output:
+Enter a number:
+5
+1 is odd
+2 is even
+3 is odd
+4 is even
+5 is odd
